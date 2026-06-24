@@ -1,5 +1,7 @@
 # 🎂 SweetSite — Cardápio Digital & Pedidos via WhatsApp
 
+> 🤖 **Vibe Coded** — Projeto desenvolvido com auxílio de IA (vibe coding).
+
 O **SweetSite** é um sistema completo de cardápio digital interativo e painel administrativo projetado especialmente para confeitarias artesanais. Ele oferece uma experiência de compra premium e responsiva para os clientes, com envio de pedidos diretamente para o WhatsApp da loja através de templates customizáveis, e um painel de gerenciamento completo para o administrador.
 
 ---
