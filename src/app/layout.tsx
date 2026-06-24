@@ -53,8 +53,12 @@ export default async function RootLayout({
       style={{
         ['--color-primary' as any]: primaryColor,
       }}
+      suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col bg-[#FAFAF8] text-[#2C2C2C] font-sans">
+      <body
+        className="min-h-full flex flex-col bg-[#FAFAF8] text-[#2C2C2C] font-sans"
+        suppressHydrationWarning
+      >
         <AuthProvider>
           <CartProvider>
             <Toaster
