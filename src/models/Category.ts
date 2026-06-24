@@ -19,20 +19,19 @@ const CategorySchema = new Schema(
   { timestamps: true }
 );
 
-CategorySchema.pre('save', function (this: any, next: any) {
+CategorySchema.pre('save', function (this: { isModified: (path: string) => boolean; slug?: string; name: string }) {
   if (this.isModified('name') || !this.slug) {
     this.slug = this.name
       .toString()
       .toLowerCase()
       .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '') // Remove accents
-      .replace(/\s+/g, '-')           // Replace spaces with -
-      .replace(/[^\w\-]+/g, '')       // Remove non-word chars
-      .replace(/\-\-+/g, '-')         // Replace multiple - with single -
-      .replace(/^-+/, '')             // Trim - from start
-      .replace(/-+$/, '');            // Trim - from end
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/\s+/g, '-')
+      .replace(/[^\w\-]+/g, '')
+      .replace(/\-\-+/g, '-')
+      .replace(/^-+/, '')
+      .replace(/-+$/, '');
   }
-  next();
 });
 
 const Category = models.Category || model('Category', CategorySchema);
