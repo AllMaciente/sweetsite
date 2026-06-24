@@ -65,8 +65,8 @@ export default async function Home() {
     // Fetch categories sorted by custom order
     const categoriesObj = await Category.find({}).sort({ order: 1, createdAt: 1 });
 
-    // Fetch products populated with their categories, sorted by custom order
-    const productsObj = await Product.find({})
+    // Apenas produtos ativos aparecem para os clientes
+    const productsObj = await Product.find({ available: true })
       .populate('category')
       .sort({ order: 1, createdAt: 1 });
 
