@@ -70,7 +70,8 @@ export default function AdminLogin() {
     }
   };
 
-  if (status === 'loading') {
+  // Show loading spinner only if the user is authenticated and we are redirecting them to /admin
+  if (status === 'authenticated') {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#FAFAF8]">
         <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-primary"></div>
