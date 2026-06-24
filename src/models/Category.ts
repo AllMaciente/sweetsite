@@ -19,7 +19,7 @@ const CategorySchema = new Schema(
   { timestamps: true }
 );
 
-CategorySchema.pre('save', function (next) {
+CategorySchema.pre('save', function (this: any, next: any) {
   if (this.isModified('name') || !this.slug) {
     this.slug = this.name
       .toString()
